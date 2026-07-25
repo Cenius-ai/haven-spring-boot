@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title>Surveys — Haven</title>
+</head>
+<body>
+    <main>
+        <section class="page-hero">
+            <h1 class="page-title">Your Surveys</h1>
+            <p class="page-subtitle">Create, share, and collect feedback with beautiful forms.</p>
+            <a href="/surveys/new" class="btn btn-accent">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <line x1="9" y1="1" x2="9" y2="17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="1" y1="9" x2="17" y2="9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>
+                New Survey
+            </a>
+        </section>
+
+        <section class="survey-grid" th:if="${!surveys.isEmpty()}">
+            <article class="survey-card" th:each="sc : ${surveys}">
+                <div class="card-header">
+                    <h2 class="card-title" th:text="${sc.survey().title}">Survey Title</h2>
+                    <span class="badge" th:classappend="${sc.survey().published} ? 'badge-published' : 'badge-draft'"
+                          th:text="${sc.survey().published} ? 'Published' : 'Draft'">Published</span>
+                </div>
+                <p class="card-desc" th:text="${sc.survey().description}">Description here</p>
+                <div class="card-meta">
+                    <span th:text="${sc.responseCount() + ' response' + (sc.responseCount() != 1 ? 's' : '')}">0 responses</span>
+                    <span class="meta-sep">&middot;</span>
+                    <span th:text="${#temporals.format(sc.survey().createdAt, 'MMM d, yyyy')}">Date</span>
+                </div>
+                <div class="card-actions">
+                    <a th:href="@{/surveys/{id}/edit(id=${sc.survey().id})}" class="btn btn-ghost btn-sm">Edit</a>
+                    <a th:href="@{/surveys/{id}/respond(id=${sc.survey().id})}" class="btn btn-ghost btn-sm">Respond</a>
+                    <a th:href="@{/surveys/{id}/responses(id=${sc.survey().id})}" class="btn btn-ghost btn-sm">Responses</a>
+                    <button class="btn btn-ghost btn-sm btn-danger"
+                            th:attr="onclick=|if(confirm('Delete this survey?')) deleteSurvey(${sc.survey().id})|">Delete</button>
+                </div>
+            </article>
+        </section>
+
+        <section class="empty-state" th:if="${surveys.isEmpty()}">
+            <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <rect x="8" y="12" width="48" height="40" rx="6" stroke="currentColor" stroke-width="2.5"/>
+                <line x1="18" y1="24" x2="46" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="18" y1="32" x2="38" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <line x1="18" y1="40" x2="42" y2="40" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <h2>No surveys yet</h2>
+            <p>Create your first survey to start collecting feedback.</p>
+            <a href="/surveys/new" class="btn btn-accent">Create a Survey</a>
+        </section>
+    </main>
+    <script th:inline="javascript">
+        async function deleteSurvey(id) {
+            const res = await fetch('/api/surveys/' + id, { method: 'DELETE' });
+            if (res.ok) location.reload();
+        }
+    </script>
+</body>
+</html>

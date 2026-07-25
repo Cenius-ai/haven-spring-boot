@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="${survey.title} + ' — Haven'">Respond — Haven</title>
+</head>
+<body>
+    <main>
+        <section class="respond-page">
+            <div class="respond-card">
+                <header class="respond-header">
+                    <h1 th:text="${survey.title}">Survey Title</h1>
+                    <p th:text="${survey.description}" th:if="${survey.description != null && !survey.description.isEmpty()}">Description</p>
+                </header>
+
+                <form id="respondForm" class="respond-form" th:attr="data-survey-id=${survey.id}">
+                    <div class="question-block" th:each="q, iter : ${questions}">
+                        <label class="q-label" th:for="'q_' + ${q.id}">
+                            <span th:text="${q.label}">Question</span>
+                            <span class="required-mark" th:if="${q.required}" aria-label="required">*</span>
+                        </label>
+
+                        <!-- TEXT -->
+                        <input th:if="${q.type == 'TEXT'}" type="text"
+                               th:id="'q_' + ${q.id}" th:name="'q_' + ${q.id}"
+                               th:required="${q.required}" class="input-field"
+                               placeholder="Your answer">
+
+                        <!-- TEXTAREA -->
+                        <textarea th:if="${q.type == 'TEXTAREA'}"
+                                  th:id="'q_' + ${q.id}" th:name="'q_' + ${q.id}"
+                                  th:required="${q.required}" class="input-field"
+                                  rows="4" placeholder="Your answer"></textarea>
+
+                        <!-- SELECT -->
+                        <select th:if="${q.type == 'SELECT'}"
+                                th:id="'q_' + ${q.id}" th:name="'q_' + ${q.id}"
+                                th:required="${q.required}" class="input-field">
+                            <option value="">Choose an option</option>
+                            <option th:each="opt : ${q.options != null ? q.options.split(',') : {}}"
+                                    th:value="${opt}" th:text="${opt}">Option</option>
+                        </select>
+
+                        <!-- RADIO -->
+                        <fieldset th:if="${q.type == 'RADIO'}" class="option-group">
+                            <label class="option-item" th:each="opt : ${q.options != null ? q.options.split(',') : {}}">
+                                <input type="radio" th:name="'q_' + ${q.id}" th:value="${opt}"
+                                       th:required="${q.required and opt == (q.options != null ? q.options.split(',')[0] : '')}">
+                                <span th:text="${opt}">Option</span>
+                            </label>
+                        </fieldset>
+
+                        <!-- CHECKBOX -->
+                        <fieldset th:if="${q.type == 'CHECKBOX'}" class="option-group">
+                            <label class="option-item" th:each="opt : ${q.options != null ? q.options.split(',') : {}}">
+                                <input type="checkbox" th:name="'q_' + ${q.id}" th:value="${opt}">
+                                <span th:text="${opt}">Option</span>
+                            </label>
+                        </fieldset>
+                    </div>
+
+                    <div id="formError" class="form-error" style="display:none;"></div>
+                    <button type="submit" class="btn btn-accent btn-lg btn-full">Submit Response</button>
+                </form>
+
+                <div id="successMessage" class="success-banner" style="display:none;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                        <path d="M8 12l3 3 5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <div>
+                        <strong>Response submitted!</strong>
+                        <p>Thank you for your feedback.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script th:inline="javascript">
+        document.getElementById('respondForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const surveyId = this.dataset.surveyId;
+            const answers = {};
+            const formData = new FormData(this);
+            const questionIds = new Set();
+
+            for (const [key, value] of formData.entries()) {
+                if (key.startsWith('q_')) {
+                    const qid = parseInt(key.substring(2));
+                    questionIds.add(qid);
+                    if (!answers[qid]) answers[qid] = [];
+                    if (typeof answers[qid] === 'object' && Array.isArray(answers[qid])) {
+                        answers[qid].push(value);
+                    }
+                }
+            }
+
+            // Convert arrays to comma-separated for checkbox; single value for others
+            const payload = {};
+            for (const [qid, val] of Object.entries(answers)) {
+                payload[qid] = Array.isArray(val) ? val.join(', ') : val;
+            }
+
+            const errDiv = document.getElementById('formError');
+            errDiv.style.display = 'none';
+
+            try {
+                const res = await fetch('/api/surveys/' + surveyId + '/responses', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (res.ok) {
+                    document.getElementById('respondForm').style.display = 'none';
+                    document.getElementById('successMessage').style.display = 'flex';
+                } else {
+                    const data = await res.json();
+                    errDiv.textContent = data.error || 'Failed to submit. Please try again.';
+                    errDiv.style.display = 'block';
+                }
+            } catch (err) {
+                errDiv.textContent = 'Network error. Please try again.';
+                errDiv.style.display = 'block';
+            }
+        });
+    </script>
+</body>
+</html>

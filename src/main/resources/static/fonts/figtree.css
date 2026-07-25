@@ -1,0 +1,25 @@
+/* Figtree — local fallback (fonts downloaded by install.sh when online) */
+@font-face {
+  font-family: 'Figtree';
+  src: local('system-ui'), local('-apple-system'), local('Segoe UI'), local('sans-serif');
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: local('system-ui'), local('-apple-system'), local('Segoe UI'), local('sans-serif');
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: local('system-ui'), local('-apple-system'), local('Segoe UI'), local('sans-serif');
+  font-weight: 600;
+  font-style: normal;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: local('system-ui'), local('-apple-system'), local('Segoe UI'), local('sans-serif');
+  font-weight: 700;
+  font-style: normal;
+}

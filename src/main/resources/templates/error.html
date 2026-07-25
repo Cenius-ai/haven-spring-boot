@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="'Error ' + ${status} + ' — Haven'">Error — Haven</title>
+</head>
+<body>
+    <main>
+        <section class="error-page">
+            <div class="error-card">
+                <h1 class="error-code" th:text="${status}">404</h1>
+                <h2 class="error-title" th:text="${message}">Page not found</h2>
+                <p class="error-detail">The page you were looking for doesn't exist or has been moved.</p>
+                <a href="/" class="btn btn-accent">Go Home</a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

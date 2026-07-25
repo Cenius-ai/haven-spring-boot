@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: layout(~{::title}, ~{::main})}">
+<head>
+    <title th:text="'Responses: ' + ${survey.title} + ' — Haven'">Responses — Haven</title>
+</head>
+<body>
+    <main>
+        <section class="responses-page">
+            <header class="responses-header">
+                <div>
+                    <a href="/" class="back-link">&larr; Back to surveys</a>
+                    <h1 th:text="${survey.title}">Survey Title</h1>
+                    <p class="response-count">
+                        <span th:text="${#lists.size(responses)}">0</span> response(s)
+                    </p>
+                </div>
+            </header>
+
+            <div class="responses-table-wrap" th:if="${!responses.isEmpty()}">
+                <table class="responses-table">
+                    <thead>
+                        <tr>
+                            <th class="col-date">Submitted</th>
+                            <th th:each="q : ${questions}" th:text="${q.label}" class="col-q">Question</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="resp : ${responses}">
+                            <td class="col-date" th:text="${#temporals.format(resp.submittedAt, 'MMM d, yyyy HH:mm')}">Date</td>
+                            <td th:each="q : ${questions}" class="col-q">
+                                <span th:each="a : ${resp.answers}" th:if="${a.question.id == q.id}"
+                                      th:text="${a.value}">Answer</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" th:if="${responses.isEmpty()}">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                    <rect x="8" y="12" width="48" height="40" rx="6" stroke="currentColor" stroke-width="2.5"/>
+                    <line x1="18" y1="24" x2="46" y2="24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="18" y1="32" x2="38" y2="32" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+                <h2>No responses yet</h2>
+                <p>Share the survey link to start collecting responses.</p>
+                <a th:href="@{/surveys/{id}/respond(id=${survey.id})}" class="btn btn-accent">
+                    Open Survey Form
+                </a>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
