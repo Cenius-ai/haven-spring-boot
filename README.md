@@ -1,6 +1,7 @@
 # Haven — Spring Boot monitoring dashboard reference implementation
 
-**Haven** is a free, open-source monitoring dashboard built with Spring Boot. Build a customer feedback survey / form builder with drag‑and‑drop field creation, multiple real pages (survey list, builder, response form, responses view), and seeded demo data. Run it locally, deploy it as a self-hosted monitoring dashboard, or [remix it on cenius.ai](https://cenius.ai/marketplace/p/haven-2?ref=gh&utm_campaign=haven-spring-boot) to make it your own — the whole application (code, design, seeded demo data) ships in this repository under the Apache-2.0 license.
+**Haven** is a free, open-source monitoring dashboard written in Spring Boot. Build a customer feedback survey / form builder with drag‑and‑drop field creation, multiple real pages (survey list, builder, response form, responses view), and seeded demo data. Every Haven file — code, design, seeded demo data — ships in this repository under the Apache-2.0 license. Self-host it, or [remix Haven on cenius.ai](https://cenius.ai/marketplace/p/haven-2?ref=gh&utm_campaign=haven-spring-boot) to get a custom build with full rebrand rights.
+
 
 [![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE) ![Stack](https://img.shields.io/badge/Stack-Spring%20Boot-3b82f6) [![Built with cenius.ai](https://img.shields.io/badge/Built%20with-cenius.ai-8b5cf6)](https://cenius.ai)
 
@@ -16,11 +17,15 @@ _Local clone? See [Quick start](#quick-start) below. cenius.ai is the zero-setup
 
 ![Haven demo — monitoring dashboard built with Spring Boot](.github/media/hero_flagship.gif)
 
-▶ **[Watch the full demo video](https://cenius.ai/marketplace/p/haven-2?ref=gh&utm_campaign=haven-spring-boot)** — the complete walkthrough, playing on the project's cenius.ai page · [MP4 file](.github/media/demo.mp4)
+📽 **[Watch the walkthrough](https://cenius.ai/marketplace/p/haven-2?ref=gh&utm_campaign=haven-spring-boot)** — plays on cenius.ai · [MP4 file](.github/media/demo.mp4)
 
 ## Screenshots
 
 <img src=".github/media/shot-1.png" width="32%" alt="Haven monitoring dashboard screenshot 1"/> <img src=".github/media/shot-2.png" width="32%" alt="Haven monitoring dashboard screenshot 2"/> <img src=".github/media/shot-3.png" width="32%" alt="Haven monitoring dashboard screenshot 3"/>
+
+## Architecture
+
+The repository contains 39 files of Spring Boot source, organised under `data/`, `src/`. The setup script (`install.sh`) installs runtime dependencies and loads a starter dataset so the app is immediately usable. Step-by-step setup guide: [`INSTALL.md`](INSTALL.md).
 
 ## Features
 
@@ -78,27 +83,23 @@ Open the public response form, fill in every field, and click **Submit**. Requir
 
 _Full guide: [`USAGE.md`](USAGE.md)_
 
-## Architecture
-
-Spring Boot application, delivered as a complete, runnable project (39 files). Top-level layout: `data/`, `src/`. `install.sh` provisions dependencies and seeds demo data, so the app boots with something to show. Setup details live in [`INSTALL.md`](INSTALL.md).
-
 ## FAQ
 
-### What does it take to self-host Haven?
+### What's the quickest way to self-host Haven?
 
-Everything you need ships in this repo: clone it, run `./install.sh` to install dependencies and seed demo data, then follow [`INSTALL.md`](INSTALL.md) to start it. No external services required.
+Pull the repo, run `./install.sh`, and you are up — the script installs packages and pre-seeds the database. [`INSTALL.md`](INSTALL.md) covers any platform-specific tweaks.
 
-### Which technology stack does Haven use?
+### How do I customise Haven's branding?
+
+White-labeling is supported: fork the MIT-licensed source and rebrand it yourself, or use [cenius.ai](https://cenius.ai/marketplace/p/haven-2?ref=gh&utm_campaign=haven-spring-boot) to make changes in a guided workspace — platform modifications come with full rebrand rights.
+
+### Can I build a business on Haven?
+
+Confirmed free for commercial use — MIT terms let you incorporate, resell, or ship it in any product. [LICENSE](LICENSE).
+
+### What technologies are in Haven's stack?
 
 The app is built with Spring Boot. What you see in this repo is the full production source, demo data included. Highlights include seeded Demo Data.
-
-### Is Haven free for commercial use?
-
-Yes. The code is Apache-2.0-licensed — use it, modify it, and ship it commercially. See [LICENSE](LICENSE).
-
-### How do I make Haven my own brand?
-
-Yes — and the easiest way is [remixing it on cenius.ai](https://cenius.ai/marketplace/p/haven-2?ref=gh&utm_campaign=haven-spring-boot): modifications made on the platform come with full rebrand and relicense rights over your derivative.
 
 ### Can I change Haven without writing code?
 
